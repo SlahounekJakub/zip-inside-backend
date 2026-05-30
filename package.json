@@ -1,0 +1,20 @@
+{
+  "name": "zip-inside-ai-proxy",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "ZIP Inside — backend proxy pro OpenAI AI denní souhrn",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^4.22.2",
+    "openai": "^4.104.0"
+  }
+}
