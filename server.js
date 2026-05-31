@@ -9,7 +9,11 @@ const app = express();
 const port = process.env.PORT || 8787;
 
 if (!process.env.OPENAI_API_KEY) {
-  console.error("Missing OPENAI_API_KEY in .env");
+  console.error(
+    "[ZIP Inside] FATAL: chybí OPENAI_API_KEY. " +
+      "Nastav ji na Renderu v Environment (nebo lokálně v .env). " +
+      "Server se ukončuje."
+  );
   process.exit(1);
 }
 
@@ -90,6 +94,8 @@ ${message}
   }
 });
 
-app.listen(port, () => {
-  console.log(`ZIP Inside AI backend running on http://localhost:${port}`);
+// Render-safe: explicitně poslouchat na 0.0.0.0 (ne jen localhost),
+// aby Render detekoval otevřený port a přepnul službu do Live.
+app.listen(port, "0.0.0.0", () => {
+  console.log(`ZIP Inside AI backend running on port ${port}`);
 });
